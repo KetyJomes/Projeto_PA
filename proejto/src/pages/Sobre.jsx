@@ -1,31 +1,43 @@
-import {useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import axios from 'axios'
-import Personagens from './Personagens';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-function Sobre(){
-    const navigate = useNavigate()
-    const location = useLocation();
-    const {personagens} = location.state || {};
+function Sobre() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { personagens } = location.state || {};
 
-    if (!personagens) return <p>Nenhum personagem selecionado</p>
+  const voltar = () => {
+    navigate('/');
+  };
 
-    if (!personagens.films) return <p>Não encontrado</p>
-
-    const voltar = (sobre) => {
-    navigate('/personagens', {state: {sobre}})
+  if (!personagens) {
+    return (
+      <div className="sobre-page">
+        <p>Nenhum personagem selecionado.</p>
+        <button onClick={voltar}>Voltar</button>
+      </div>
+    );
   }
 
-    return(
-            <div>
-                <h2>Sobre o personagem</h2>
-                <p>Nome: {personagens.name}</p>
-                <p><img src={personagens.imageUrl} alt="" /></p>
-                <p>Filme: {personagens.films}</p>
-                <button onClick={() => voltar(sobre)}>Voltar</button>
-            </div>
-   
-    )
+  return (
+    <div className="sobre-page">
+      <h2>Sobre o personagem</h2>
+
+      {personagens.imageUrl && (
+        <img src={personagens.imageUrl} alt={personagens.name} />
+      )}
+
+      <p><strong>Nome:</strong> {personagens.name}</p>
+
+      <p>
+        <strong>Filmes:</strong>{' '}
+        {Array.isArray(personagens.films) && personagens.films.length > 0
+          ? personagens.films.join(', ')
+          : 'Não informado'}
+      </p>
+
+      <button onClick={voltar}>Voltar</button>
+    </div>
+  );
 }
 
-export default Sobre
+export default Sobre;

@@ -1,42 +1,113 @@
-/* #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f7f7;
+  color: #333;
+  padding-bottom: 40px;
+}
+
+
+header {
+  background-color: rgb(20, 56, 156); 
+  height: 120px;
+  display: flex;
+  align-items: center;   
+  justify-content: center; 
+  margin-bottom: 20px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+header h1 {
+  color: white;
+  font-size: 32px;
+  font-family: Arial, sans-serif;
+  margin: 0; 
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+
+.personagens-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 30px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.personagem-card {
+  width: 180px;
+  padding: 10px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
-.card {
-  padding: 2em;
+.personagem-card:hover {
+  transform: scale(1.05);
 }
 
-.read-the-docs {
-  color: #888;
-} */
+.personagem-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.personagem-card p {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+.sobre-page {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sobre-page h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sobre-page img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.sobre-page p {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+
+button {
+  padding: 10px 20px;
+  background-color: #0033a0;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: block;
+  margin: 20px auto 0;
+}
+
+button:hover {
+  background-color: #001f70;
+}
